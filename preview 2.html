@@ -1,0 +1,2937 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>A1 Contextual Secure English Test V4</title>
+<style>
+    :root {
+        --bg1: #0b1020;
+        --bg2: #1e3a8a;
+        --card: #ffffff;
+        --ink: #0f172a;
+        --muted: #64748b;
+        --blue: #2563eb;
+        --blueDark: #1e40af;
+        --softBlue: #eff6ff;
+        --line: #dbeafe;
+        --green: #16a34a;
+        --greenBg: #dcfce7;
+        --greenLine: #86efac;
+        --red: #dc2626;
+        --redBg: #fee2e2;
+        --redLine: #fca5a5;
+        --yellowBg: #fff7ed;
+        --yellowLine: #fed7aa;
+        --yellowText: #9a3412;
+        --shadow: 0 22px 60px rgba(2, 6, 23, .28);
+        --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        font-family: Arial, Helvetica, sans-serif;
+        background:
+            radial-gradient(circle at 0% 0%, rgba(37,99,235,.65) 0, rgba(37,99,235,.15) 34%, transparent 48%),
+            linear-gradient(135deg, var(--bg2), var(--bg1) 55%, #020617);
+        color: var(--ink);
+    }
+
+    body.exam-active {
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
+    }
+
+    @media print {
+        body { display: none !important; }
+    }
+
+    .shell {
+        width: min(1180px, 94vw);
+        margin: 0 auto;
+        padding: 24px 0 42px;
+    }
+
+    .hero {
+        color: white;
+        padding: 18px 4px 18px;
+    }
+
+    .hero-row {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        gap: 12px;
+        align-items: center;
+    }
+
+    @media (max-width: 860px) {
+        .hero-row { grid-template-columns: 1fr; }
+    }
+
+    h1 {
+        margin: 0;
+        font-size: clamp(1.8rem, 4vw, 3rem);
+        line-height: 1.05;
+        letter-spacing: -.03em;
+    }
+
+    .hero p {
+        margin: 10px 0 0;
+        color: #dbeafe;
+        line-height: 1.55;
+        max-width: 920px;
+        font-size: 1rem;
+    }
+
+    .badge, .timer {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        font-weight: 900;
+        color: white;
+        border: 1px solid rgba(255,255,255,.25);
+        background: rgba(255,255,255,.12);
+        backdrop-filter: blur(10px);
+        white-space: nowrap;
+    }
+
+    .timer {
+        background: rgba(2,6,23,.42);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .card {
+        background: var(--card);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: clamp(18px, 3vw, 34px);
+        border: 1px solid rgba(255,255,255,.7);
+    }
+
+    .start-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    @media (max-width: 850px) {
+        .start-grid { grid-template-columns: 1fr; }
+    }
+
+    .info-box {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 20px;
+        padding: 17px;
+        line-height: 1.55;
+    }
+
+    label {
+        display: block;
+        font-weight: 900;
+        margin: 14px 0 7px;
+    }
+
+    input[type="text"], input[type="password"], select {
+        width: 100%;
+        border: 2px solid #cbd5e1;
+        border-radius: 16px;
+        padding: 13px 14px;
+        font-size: 1rem;
+        outline: none;
+        background: #fff;
+    }
+
+    input:focus, select:focus {
+        border-color: var(--blue);
+        box-shadow: 0 0 0 4px rgba(37,99,235,.12);
+    }
+
+    button {
+        border: 0;
+        border-radius: 17px;
+        padding: 13px 18px;
+        font-size: 1rem;
+        font-weight: 900;
+        cursor: pointer;
+        transition: transform .15s ease, filter .15s ease, box-shadow .15s ease;
+    }
+
+    button:hover:not(:disabled) {
+        transform: translateY(-1px);
+        filter: brightness(.99);
+    }
+
+    button:disabled {
+        opacity: .6;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, var(--blue), var(--blueDark));
+        color: white;
+        box-shadow: 0 12px 26px rgba(37,99,235,.28);
+    }
+
+    .btn-light {
+        background: #e0ecff;
+        color: #1e3a8a;
+    }
+
+    .btn-danger {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 20px;
+    }
+
+    .hidden { display: none !important; }
+
+    .notice {
+        background: var(--yellowBg);
+        color: var(--yellowText);
+        border: 1px solid var(--yellowLine);
+        border-radius: 18px;
+        padding: 14px 16px;
+        margin-top: 16px;
+        line-height: 1.5;
+        font-weight: 800;
+    }
+
+    .progress-wrap {
+        margin: 0 0 16px;
+        height: 16px;
+        background: rgba(255,255,255,.16);
+        border: 1px solid rgba(255,255,255,.24);
+        border-radius: 999px;
+        overflow: hidden;
+    }
+
+    .progress {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #22c55e, #93c5fd);
+        transition: width .25s ease;
+    }
+
+    .question-layout {
+        display: grid;
+        grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+        gap: 22px;
+    }
+
+    @media (max-width: 900px) {
+        .question-layout { grid-template-columns: 1fr; }
+    }
+
+    .context-card {
+        background: linear-gradient(180deg, #eff6ff, #ffffff);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 18px;
+        min-height: 430px;
+    }
+
+    .pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: #f1f5f9;
+        color: #334155;
+        font-weight: 900;
+        font-size: .9rem;
+    }
+
+    .context-card h2 {
+        margin: 12px 0 8px;
+        color: #1e3a8a;
+        font-size: 1.28rem;
+        line-height: 1.2;
+    }
+
+    .context-card .instruction {
+        margin: 0 0 13px;
+        color: #334155;
+        font-weight: 800;
+        line-height: 1.35;
+    }
+
+    .context-text {
+        white-space: pre-line;
+        font-size: 1.05rem;
+        line-height: 1.68;
+        background: rgba(255,255,255,.76);
+        padding: 16px;
+        border-radius: 18px;
+        border: 1px solid #dbeafe;
+    }
+
+    .q-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: flex-start;
+        margin-bottom: 14px;
+    }
+
+    .q-number {
+        color: var(--blue);
+        font-weight: 900;
+        letter-spacing: .02em;
+    }
+
+    .small {
+        color: var(--muted);
+        font-size: .94rem;
+        line-height: 1.45;
+    }
+
+    .q-stem {
+        font-size: clamp(1.12rem, 2vw, 1.5rem);
+        font-weight: 900;
+        line-height: 1.34;
+        margin: 8px 0 18px;
+        color: #020617;
+    }
+
+    .options {
+        display: grid;
+        gap: 12px;
+    }
+
+    .option {
+        width: 100%;
+        text-align: left;
+        background: #f8fafc;
+        border: 2px solid #e2e8f0;
+        color: #020617;
+        padding: 15px 17px;
+        border-radius: 18px;
+        font-weight: 900;
+        line-height: 1.35;
+    }
+
+    .option:hover:not(:disabled) {
+        background: #eef6ff;
+        border-color: #bfdbfe;
+    }
+
+    .option.selected {
+        background: #dbeafe;
+        border-color: var(--blue);
+        box-shadow: 0 0 0 4px rgba(37,99,235,.10);
+    }
+
+    .option.correct, .matching-box.correct {
+        background: var(--greenBg);
+        border-color: var(--greenLine);
+        color: #14532d;
+    }
+
+    .option.incorrect, .matching-box.incorrect {
+        background: var(--redBg);
+        border-color: var(--redLine);
+        color: #7f1d1d;
+    }
+
+    .matching-box {
+        background: #f8fafc;
+        border: 2px solid #e2e8f0;
+        border-radius: 20px;
+        padding: 16px;
+    }
+
+    .match-row {
+        display: grid;
+        grid-template-columns: minmax(150px, .8fr) minmax(190px, 1fr);
+        gap: 12px;
+        align-items: center;
+        padding: 10px 0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    @media (max-width: 650px) {
+        .match-row { grid-template-columns: 1fr; }
+    }
+
+    .match-row:last-child {
+        border-bottom: 0;
+    }
+
+    .match-left {
+        font-weight: 900;
+        color: #1e3a8a;
+        background: #eff6ff;
+        border: 1px solid #dbeafe;
+        border-radius: 14px;
+        padding: 11px 12px;
+    }
+
+    .match-select {
+        font-weight: 800;
+    }
+
+    .feedback {
+        margin-top: 14px;
+        padding: 13px 15px;
+        border-radius: 18px;
+        font-weight: 900;
+        line-height: 1.35;
+    }
+
+    .feedback.ok {
+        background: var(--greenBg);
+        border: 1px solid var(--greenLine);
+        color: #14532d;
+    }
+
+    .feedback.bad {
+        background: var(--redBg);
+        border: 1px solid var(--redLine);
+        color: #7f1d1d;
+    }
+
+    .feedback.warn {
+        background: var(--yellowBg);
+        border: 1px solid var(--yellowLine);
+        color: var(--yellowText);
+    }
+
+    .result-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin: 20px 0;
+    }
+
+    @media (max-width: 800px) {
+        .result-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .metric {
+        text-align: center;
+        border: 1px solid #e2e8f0;
+        border-radius: 20px;
+        background: #f8fafc;
+        padding: 16px;
+    }
+
+    .metric .num {
+        font-size: 2rem;
+        font-weight: 900;
+        color: #1d4ed8;
+    }
+
+    .metric .label {
+        color: var(--muted);
+        font-weight: 900;
+    }
+
+    .secure-log {
+        max-height: 200px;
+        overflow: auto;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 13px;
+        line-height: 1.55;
+        color: #334155;
+    }
+
+    .modal {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(2, 6, 23, .88);
+        padding: 18px;
+    }
+
+    .modal-card {
+        width: min(540px, 96vw);
+        background: white;
+        border-radius: 25px;
+        padding: 28px;
+        box-shadow: 0 24px 90px rgba(0,0,0,.45);
+        text-align: center;
+    }
+
+    .modal-card h2 {
+        margin: 0 0 10px;
+        color: #991b1b;
+        font-size: 1.75rem;
+    }
+
+    .modal-card p {
+        color: #475569;
+        line-height: 1.55;
+    }
+
+    .unlock-input {
+        text-align: center;
+        font-size: 1.25rem !important;
+        font-weight: 900;
+        letter-spacing: .16em;
+    }
+
+    .footer-note {
+        text-align: center;
+        color: #bfdbfe;
+        font-size: .9rem;
+        margin-top: 18px;
+        line-height: 1.35;
+    }
+</style>
+</head>
+<body>
+<div class="shell">
+    <section class="hero">
+        <div class="hero-row">
+            <div>
+                <h1>A1 Contextual Secure English Test</h1>
+                <p>Versión ajustada: preguntas más sencillas, coherentes y contextualizadas para estudiantes A1, manteniendo el formato tipo prueba.</p>
+            </div>
+            <div class="timer hidden" id="timerBox">60:00</div>
+            <div class="badge" id="secureBadge">Modo seguro listo</div>
+        </div>
+    </section>
+
+    <main id="startScreen" class="card">
+        <div class="start-grid">
+            <div>
+                <h2>Ingreso al examen</h2>
+                <p class="small">Esta versión integra comprensión contextual, uso gramatical y matching. El nivel se ajusta a A1: preguntas claras, vocabulario básico y uso gramatical en contexto.</p>
+
+                <label for="studentName">Nombre del estudiante</label>
+                <input id="studentName" type="text" placeholder="Escriba el nombre completo" autocomplete="off" />
+
+                <label for="studentGroup">Grupo o curso</label>
+                <input id="studentGroup" type="text" placeholder="Ejemplo: Inglés A1" autocomplete="off" />
+
+                <div class="actions">
+                    <button class="btn-primary" id="startBtn">Iniciar examen</button>
+                    <button class="btn-light" id="rulesBtn">Ver reglas</button>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>Características</strong><br><br>
+                • Banco de 100 preguntas contextualizadas.<br>
+                • 30 preguntas por intento.<br>
+                • 6 bloques completos de 5 preguntas cada uno.<br>
+                • Preguntas de comprensión, gramática en uso y matching.<br>
+                • Opción múltiple: clic directo marca verde o rojo.<br>
+                • Matching: verificar cuando todas las relaciones estén completas.<br>
+                • Nota final de 0,0 a 5,0.
+                <div class="notice">En matching, todas las relaciones deben estar correctas para obtener el punto. La respuesta correcta no se revela cuando el estudiante falla.</div>
+            </div>
+        </div>
+    </main>
+
+    <main id="examScreen" class="hidden">
+        <div class="progress-wrap"><div class="progress" id="progressBar"></div></div>
+        <section class="card question-layout">
+            <aside class="context-card">
+                <span class="pill" id="blockPill">B00</span>
+                <h2 id="blockTitle"></h2>
+                <p class="instruction" id="blockInstruction"></p>
+                <div class="context-text" id="blockContext"></div>
+            </aside>
+
+            <section>
+                <div class="q-head">
+                    <div>
+                        <div class="q-number" id="qNumber"></div>
+                        <div class="small" id="qStatus"></div>
+                    </div>
+                    <span class="pill" id="topicPill">Nivel A1</span>
+                </div>
+
+                <div class="q-stem" id="qStem"></div>
+                <div id="interactionArea"></div>
+                <div id="feedback" class="feedback hidden"></div>
+
+                <div class="actions">
+                    <button class="btn-primary hidden" id="checkBtn">Verificar matching</button>
+                    <button class="btn-primary hidden" id="nextBtn">Siguiente</button>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <main id="resultScreen" class="card hidden">
+        <h2>Resultado final</h2>
+        <p id="resultIntro"></p>
+
+        <div class="result-grid">
+            <div class="metric"><div class="num" id="metricCorrect">0</div><div class="label">Correctas</div></div>
+            <div class="metric"><div class="num" id="metricWrong">0</div><div class="label">Incorrectas</div></div>
+            <div class="metric"><div class="num" id="metricSecurity">0</div><div class="label">Alertas</div></div>
+            <div class="metric"><div class="num" id="metricGrade">0,0</div><div class="label">Nota / 5,0</div></div>
+        </div>
+
+        <div class="notice" id="resultNotice"></div>
+
+        <h3>Registro de seguridad</h3>
+        <div class="secure-log" id="securityLog"></div>
+
+        <div class="actions">
+            <button class="btn-primary" id="downloadPdfBtn">Descargar PDF detallado</button>
+            <button class="btn-light" id="downloadResultBtn">Descargar TXT detallado</button>
+            <button class="btn-light" id="restartBtn">Nuevo intento</button>
+        </div>
+    </main>
+
+    <p class="footer-note">Seguridad disuasiva del lado del navegador. Para contextos de alta exigencia, úsese con supervisión presencial o plataforma institucional.</p>
+</div>
+
+<div id="securityModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-card">
+        <h2>Examen bloqueado</h2>
+        <p id="lockReason">Se detectó una acción no permitida. La pregunta actual fue invalidada.</p>
+        <p><strong>Ingrese el código autorizado para continuar.</strong></p>
+        <input id="unlockCode" class="unlock-input" type="password" inputmode="numeric" placeholder="Código" autocomplete="off" />
+        <div class="actions" style="justify-content:center;">
+            <button class="btn-danger" id="unlockBtn">Desbloquear</button>
+        </div>
+        <p class="small">El código no aparece en la pantalla del estudiante.</p>
+    </div>
+</div>
+
+<script>
+const CONFIG = {
+    questionsPerAttempt: 30,
+    questionsPerBlock: 5,
+    totalMinutes: 60,
+    unlockCode: "1991",
+    invalidateCurrentQuestionOnSecurity: true,
+    focusCheckMs: 700,
+    enforceFullscreen: false
+};
+
+const QUESTION_BLOCKS = [
+  {
+    "id": "B01",
+    "title": "Part 1: New student",
+    "skill": "Verb to be · Personal information",
+    "instruction": "Read the dialogue. Choose the best answer.",
+    "context": "Teacher: Hello. Are you new?\nLina: Yes, I am. My name is Lina.\nTeacher: Are you from Pasto?\nLina: No, I am not. I am from Ipiales, but I live in Pasto now.\nTeacher: Is David your brother?\nLina: Yes, he is. He is quiet and kind.",
+    "questions": [
+      {
+        "type": "mcq",
+        "stem": "Who is new?",
+        "options": [
+          "Lina",
+          "David",
+          "The teacher",
+          "Pasto"
+        ],
+        "answer": "Lina"
+      },
+      {
+        "type": "mcq",
+        "stem": "Where is Lina from?",
+        "options": [
+          "Ipiales",
+          "Pasto",
+          "Cali",
+          "Bogotá"
+        ],
+        "answer": "Ipiales"
+      },
+      {
+        "type": "mcq",
+        "stem": "Complete: Lina ___ new.",
+        "options": [
+          "is",
+          "are",
+          "am",
+          "be"
+        ],
+        "answer": "is"
+      },
+      {
+        "type": "mcq",
+        "stem": "David is ___.",
+        "options": [
+          "quiet and kind",
+          "new and angry",
+          "from Pasto",
+          "the teacher"
+        ],
+        "answer": "quiet and kind"
+      },
+      {
+        "type": "matching",
+        "stem": "Match the subject with the correct verb to be.",
+        "pairs": [
+          [
+            "I",
+            "am"
+          ],
+          [
+            "Lina",
+            "is"
+          ],
+          [
+            "David",
+            "is"
+          ],
+          [
+            "Lina and David",
+            "are"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B02",
+    "title": "Part 2: Samuel's profile",
+    "skill": "All about me · Basic profile",
+    "instruction": "Read the profile. Choose the best answer.",
+    "context": "My name is Samuel. I am 19 years old. I am a student. I live with my mother and my sister. My sister is 12 years old. At home, we speak Spanish. In English class, I speak English. I like football. My sister likes dancing.",
+    "questions": [
+      {
+        "type": "mcq",
+        "stem": "How old is Samuel?",
+        "options": [
+          "19",
+          "12",
+          "20",
+          "15"
+        ],
+        "answer": "19"
+      },
+      {
+        "type": "mcq",
+        "stem": "Who is 12 years old?",
+        "options": [
+          "Samuel's sister",
+          "Samuel",
+          "Samuel's mother",
+          "The teacher"
+        ],
+        "answer": "Samuel's sister"
+      },
+      {
+        "type": "mcq",
+        "stem": "Complete: Samuel ___ a student.",
+        "options": [
+          "is",
+          "are",
+          "am",
+          "do"
+        ],
+        "answer": "is"
+      },
+      {
+        "type": "mcq",
+        "stem": "What does Samuel like?",
+        "options": [
+          "football",
+          "dancing",
+          "cooking",
+          "running"
+        ],
+        "answer": "football"
+      },
+      {
+        "type": "matching",
+        "stem": "Match the person with the information.",
+        "pairs": [
+          [
+            "Samuel",
+            "19 years old"
+          ],
+          [
+            "Sister",
+            "12 years old"
+          ],
+          [
+            "Samuel",
+            "likes football"
+          ],
+          [
+            "Sister",
+            "likes dancing"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B03",
+    "title": "Part 3: Camila's favorite things",
+    "skill": "Likes · Simple reasons",
+    "instruction": "Read the text. Choose the best answer.",
+    "context": "Camila likes pizza because it is good with friends. She likes English because she can speak with new people. She likes taking photos. She does not like computer games because she likes activities outside.",
+    "questions": [
+      {
+        "type": "mcq",
+        "stem": "Camila likes pizza because it is good with ___.",
+        "options": [
+          "friends",
+          "teachers",
+          "dogs",
+          "books"
+        ],
+        "answer": "friends"
+      },
+      {
+        "type": "mcq",
+        "stem": "Camila likes English because she can ___.",
+        "options": [
+          "speak with new people",
+          "play soccer",
+          "sleep late",
+          "watch TV"
+        ],
+        "answer": "speak with new people"
+      },
+      {
+        "type": "mcq",
+        "stem": "Complete: She likes ___ photos.",
+        "options": [
+          "taking",
+          "take",
+          "takes",
+          "is take"
+        ],
+        "answer": "taking"
+      },
+      {
+        "type": "mcq",
+        "stem": "Camila does not like ___.",
+        "options": [
+          "computer games",
+          "pizza",
+          "English",
+          "photos"
+        ],
+        "answer": "computer games"
+      },
+      {
+        "type": "matching",
+        "stem": "Match the word with the idea.",
+        "pairs": [
+          [
+            "pizza",
+            "with friends"
+          ],
+          [
+            "English",
+            "speak"
+          ],
+          [
+            "photos",
+            "taking"
+          ],
+          [
+            "computer games",
+            "does not like"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B04",
+    "title": "Part 4: Objects on the desk",
+    "skill": "Plural nouns · There is / There are",
+    "instruction": "Read the list. Choose the best answer.",
+    "context": "On the desk, there is one pencil. There are two books. There are three boxes. There is one watch. There are four photos. Near the door, there are five children.",
+    "questions": [
+      {
+        "type": "mcq",
+        "stem": "How many books are there?",
+        "options": [
+          "two",
+          "one",
+          "three",
+          "five"
+        ],
+        "answer": "two"
+      },
+      {
+        "type": "mcq",
+        "stem": "Complete: There ___ one pencil.",
+        "options": [
+          "is",
+          "are",
+          "am",
+          "be"
+        ],
+        "answer": "is"
+      },
+      {
+        "type": "mcq",
+        "stem": "Complete: There ___ three boxes.",
+        "options": [
+          "are",
+          "is",
+          "am",
+          "be"
+        ],
+        "answer": "are"
+      },
+      {
+        "type": "mcq",
+        "stem": "The plural of child is ___.",
+        "options": [
+          "children",
+          "childs",
+          "childes",
+          "child"
+        ],
+        "answer": "children"
+      },
+      {
+        "type": "matching",
+        "stem": "Match singular and plural.",
+        "pairs": [
+          [
+            "pencil",
+            "pencils"
+          ],
+          [
+            "book",
+            "books"
+          ],
+          [
+            "box",
+            "boxes"
+          ],
+          [
+            "child",
+            "children"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B05",
+    "title": "Part 5: Shopping note",
+    "skill": "Plural nouns · Food words",
+    "instruction": "Read the shopping note. Choose the best answer.",
+    "context": "Sofia needs:\n1 tomato\n2 potatoes\n3 apples\n1 fish\n2 knives\nShe needs a small bag because the market is near her house.",
+    "questions": [
+      {
+        "type": "mcq",
+        "stem": "How many apples does Sofia need?",
+        "options": [
+          "three",
+          "one",
+          "two",
+          "four"
+        ],
+        "answer": "three"
+      },
+      {
+        "type": "mcq",
+        "stem": "Complete: Sofia needs two ___.",
+        "options": [
+          "potatoes",
+          "potato",
+          "potatos",
+          "potatoies"
+        ],
+        "answer": "potatoes"
+      },
+      {
+        "type": "mcq",
+        "stem": "Complete: Sofia needs two ___.",
+        "options": [
+          "knives",
+          "knife",
+          "knifes",
+          "knifees"
+        ],
+        "answer": "knives"
+      },
+      {
+        "type": "mcq",
+        "stem": "Why does Sofia need a small bag?",
+        "options": [
+          "The market is near her house.",
+          "She buys many books.",
+          "She goes to school.",
+          "She has no food."
+        ],
+        "answer": "The market is near her house."
+      },
+      {
+        "type": "matching",
+        "stem": "Match the item with the quantity.",
+        "pairs": [
+          [
+            "tomato",
+            "1"
+          ],
+          [
+            "potatoes",
+            "2"
+          ],
+          [
+            "apples",
+            "3"
+          ],
+          [
+            "knives",
+            "2"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B06",
+    "title": "Part 6: Classroom picture",
+    "skill": "Prepositions of place",
+    "instruction": "Read the description. Choose the best answer.",
+    "context": "In the classroom picture, the teacher is in front of the board. A blue bag is under the desk. Two books are on the desk. A red chair is next to the window. A plant is between the chair and the door.",
+    "questions": [
+      {
+        "type": "mcq",
+        "stem": "Where is the teacher?",
+        "options": [
+          "in front of the board",
+          "under the desk",
+          "on the desk",
+          "next to the bag"
+        ],
+        "answer": "in front of the board"
+      },
+      {
+        "type": "mcq",
+        "stem": "Where is the blue bag?",
+        "options": [
+          "under the desk",
+          "on the board",
+          "next to the window",
+          "between the books"
+        ],
+        "answer": "under the desk"
+      },
+      {
+        "type": "mcq",
+        "stem": "Complete: Two books are ___ the desk.",
+        "options": [
+          "on",
+          "under",
+          "behind",
+          "between"
+        ],
+        "answer": "on"
+      },
+      {
+        "type": "mcq",
+        "stem": "The plant is between the chair and the ___.",
+        "options": [
+          "door",
+          "book",
+          "bag",
+          "teacher"
+        ],
+        "answer": "door"
+      },
+      {
+        "type": "matching",
+        "stem": "Match the object with the place.",
+        "pairs": [
+          [
+            "teacher",
+            "in front of the board"
+          ],
+          [
+            "blue bag",
+            "under the desk"
+          ],
+          [
+            "books",
+            "on the desk"
+          ],
+          [
+            "chair",
+            "next to the window"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B07",
+    "title": "Part 7: Family picnic",
+    "skill": "Prepositions · Simple reading",
+    "instruction": "Read the text. Choose the best answer.",
+    "context": "A family is in the park. The mother is on a blanket. The baby is between the mother and the father. The dog is in front of the father. The food is in a basket. The basket is next to the blanket. A tree is behind the family.",
+    "questions": [
+      {
+        "type": "mcq",
+        "stem": "Where is the baby?",
+        "options": [
+          "between the mother and the father",
+          "in the basket",
+          "behind the tree",
+          "under the blanket"
+        ],
+        "answer": "between the mother and the father"
+      },
+      {
+        "type": "mcq",
+        "stem": "Where is the dog?",
+        "options": [
+          "in front of the father",
+          "behind the family",
+          "in the basket",
+          "on the tree"
+        ],
+        "answer": "in front of the father"
+      },
+      {
+        "type": "mcq",
+        "stem": "Complete: The food is ___ a basket.",
+        "options": [
+          "in",
+          "on",
+          "under",
+          "between"
+        ],
+        "answer": "in"
+      },
+      {
+        "type": "mcq",
+        "stem": "What is behind the family?",
+        "options": [
+          "a tree",
+          "a basket",
+          "a dog",
+          "a blanket"
+        ],
+        "answer": "a tree"
+      },
+      {
+        "type": "matching",
+        "stem": "Match the word with the place.",
+        "pairs": [
+          [
+            "baby",
+            "between the parents"
+          ],
+          [
+            "dog",
+            "in front of father"
+          ],
+          [
+            "food",
+            "in a basket"
+          ],
+          [
+            "tree",
+            "behind the family"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B08",
+    "title": "Part 8: Elena's routine",
+    "skill": "Present simple · Routine order",
+    "instruction": "Read the routine. Choose the best answer.",
+    "context": "Every morning, Elena wakes up at 5:50. First, she brushes her teeth. Next, she takes a shower. Then, she has breakfast. After that, she goes to university by bus. She usually arrives early.",
+    "questions": [
+      {
+        "type": "mcq",
+        "stem": "What does Elena do first?",
+        "options": [
+          "brushes her teeth",
+          "takes a shower",
+          "goes to university",
+          "has breakfast"
+        ],
+        "answer": "brushes her teeth"
+      },
+      {
+        "type": "mcq",
+        "stem": "What does Elena do after the shower?",
+        "options": [
+          "has breakfast",
+          "wakes up",
+          "arrives early",
+          "brushes her teeth"
+        ],
+        "answer": "has breakfast"
+      },
+      {
+        "type": "mcq",
+        "stem": "Complete: Elena ___ up at 5:50.",
+        "options": [
+          "wakes",
+          "wake",
+          "waking",
+          "is wake"
+        ],
+        "answer": "wakes"
+      },
+      {
+        "type": "mcq",
+        "stem": "Complete: She ___ to university by bus.",
+        "options": [
+          "goes",
+          "go",
+          "going",
+          "is go"
+        ],
+        "answer": "goes"
+      },
+      {
+        "type": "matching",
+        "stem": "Match the connector with the action.",
+        "pairs": [
+          [
+            "First",
+            "brushes her teeth"
+          ],
+          [
+            "Next",
+            "takes a shower"
+          ],
+          [
+            "Then",
+            "has breakfast"
+          ],
+          [
+            "After that",
+            "goes to university"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B09",
+    "title": "Part 9: Mateo's routine",
+    "skill": "Present simple · Third person",
+    "instruction": "Read the text. Choose the best answer.",
+    "context": "Mateo works in a library. He does not work on Sundays. From Monday to Friday, he opens the library at 8:00. He helps students. At 12:30, he has lunch. In the evening, he studies English at home.",
+    "questions": [
+      {
+        "type": "mcq",
+        "stem": "Where does Mateo work?",
+        "options": [
+          "in a library",
+          "in a school",
+          "in a park",
+          "in a restaurant"
+        ],
+        "answer": "in a library"
+      },
+      {
+        "type": "mcq",
+        "stem": "When does Mateo not work?",
+        "options": [
+          "on Sundays",
+          "on Mondays",
+          "in the evening",
+          "at 8:00"
+        ],
+        "answer": "on Sundays"
+      },
+      {
+        "type": "mcq",
+        "stem": "Complete: He ___ students.",
+        "options": [
+          "helps",
+          "help",
+          "helping",
+          "is help"
+        ],
+        "answer": "helps"
+      },
+      {
+        "type": "mcq",
+        "stem": "Complete: He ___ English at home.",
+        "options": [
+          "studies",
+          "study",
+          "studys",
+          "is study"
+        ],
+        "answer": "studies"
+      },
+      {
+        "type": "matching",
+        "stem": "Match the verb with the form for he.",
+        "pairs": [
+          [
+            "work",
+            "works"
+          ],
+          [
+            "open",
+            "opens"
+          ],
+          [
+            "help",
+            "helps"
+          ],
+          [
+            "study",
+            "studies"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B10",
+    "title": "Part 10: Paula's habits",
+    "skill": "Adverbs of frequency",
+    "instruction": "Read the text. Choose the best answer.",
+    "context": "Paula studies English from Monday to Friday. She plays volleyball on Saturday and Sunday. She drinks coffee only on Friday. She never eats breakfast in bed. She is always ready for class.",
+    "questions": [
+      {
+        "type": "mcq",
+        "stem": "Paula studies English from Monday to Friday. She ___ studies English.",
+        "options": [
+          "usually",
+          "never",
+          "rarely",
+          "not"
+        ],
+        "answer": "usually"
+      },
+      {
+        "type": "mcq",
+        "stem": "Paula drinks coffee only on Friday. She drinks coffee ___.",
+        "options": [
+          "rarely",
+          "always",
+          "every day",
+          "never"
+        ],
+        "answer": "rarely"
+      },
+      {
+        "type": "mcq",
+        "stem": "Choose the correct sentence.",
+        "options": [
+          "She is always ready.",
+          "She always is ready.",
+          "She ready is always.",
+          "She is ready always class."
+        ],
+        "answer": "She is always ready."
+      },
+      {
+        "type": "mcq",
+        "stem": "What does Paula never do?",
+        "options": [
+          "eat breakfast in bed",
+          "study English",
+          "play volleyball",
+          "go to class"
+        ],
+        "answer": "eat breakfast in bed"
+      },
+      {
+        "type": "matching",
+        "stem": "Match the frequency word with the idea.",
+        "pairs": [
+          [
+            "always",
+            "100%"
+          ],
+          [
+            "usually",
+            "many times"
+          ],
+          [
+            "rarely",
+            "not many times"
+          ],
+          [
+            "never",
+            "0%"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B11",
+    "title": "Part 11: Class survey",
+    "skill": "How often · Frequency",
+    "instruction": "Read the survey. Choose the best answer.",
+    "context": "Class survey:\nAndrés watches TV every night.\nSara plays video games two times a week.\nLuis never rides a bike.\nValentina is sometimes tired in the morning.\nJuan does homework from Monday to Thursday.",
+    "questions": [
+      {
+        "type": "mcq",
+        "stem": "Who watches TV every night?",
+        "options": [
+          "Andrés",
+          "Sara",
+          "Luis",
+          "Juan"
+        ],
+        "answer": "Andrés"
+      },
+      {
+        "type": "mcq",
+        "stem": "How often does Sara play video games?",
+        "options": [
+          "two times a week",
+          "every night",
+          "never",
+          "Monday to Thursday"
+        ],
+        "answer": "two times a week"
+      },
+      {
+        "type": "mcq",
+        "stem": "Complete: Luis ___ rides a bike.",
+        "options": [
+          "never",
+          "always",
+          "usually",
+          "often"
+        ],
+        "answer": "never"
+      },
+      {
+        "type": "mcq",
+        "stem": "Choose the correct question.",
+        "options": [
+          "How often does Sara play video games?",
+          "How often do Sara play video games?",
+          "How often Sara plays video games?",
+          "How Sara does play video games?"
+        ],
+        "answer": "How often does Sara play video games?"
+      },
+      {
+        "type": "matching",
+        "stem": "Match the person with the frequency.",
+        "pairs": [
+          [
+            "Andrés",
+            "every night"
+          ],
+          [
+            "Sara",
+            "two times a week"
+          ],
+          [
+            "Luis",
+            "never"
+          ],
+          [
+            "Juan",
+            "Monday to Thursday"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B12",
+    "title": "Part 12: Routine paragraph notes",
+    "skill": "Connectors · Paragraph order",
+    "instruction": "Read the notes. Choose the best answer.",
+    "context": "Notes:\n1. wake up - 6:00 a.m.\n2. take a shower\n3. have breakfast at home\n4. go to university by bus\n5. study English in the afternoon\n6. go to bed at 10:00 p.m.",
+    "questions": [
+      {
+        "type": "mcq",
+        "stem": "Which sentence is correct for note 1?",
+        "options": [
+          "First, I wake up at 6:00 a.m.",
+          "First, I wakes up at 6:00 a.m.",
+          "First, I am wake up at 6:00 a.m.",
+          "First, I waking up at 6:00 a.m."
+        ],
+        "answer": "First, I wake up at 6:00 a.m."
+      },
+      {
+        "type": "mcq",
+        "stem": "Which action comes after taking a shower?",
+        "options": [
+          "have breakfast",
+          "go to bed",
+          "study English",
+          "wake up"
+        ],
+        "answer": "have breakfast"
+      },
+      {
+        "type": "mcq",
+        "stem": "Which connector is for the last action?",
+        "options": [
+          "Finally",
+          "First",
+          "Next",
+          "Then"
+        ],
+        "answer": "Finally"
+      },
+      {
+        "type": "mcq",
+        "stem": "Which sentence is correct?",
+        "options": [
+          "In the afternoon, I study English.",
+          "In the afternoon, I studies English.",
+          "In the afternoon, I am study English.",
+          "In the afternoon, I studying English."
+        ],
+        "answer": "In the afternoon, I study English."
+      },
+      {
+        "type": "matching",
+        "stem": "Match the order word with the action.",
+        "pairs": [
+          [
+            "First",
+            "wake up"
+          ],
+          [
+            "Next",
+            "take a shower"
+          ],
+          [
+            "Then",
+            "have breakfast"
+          ],
+          [
+            "Finally",
+            "go to bed"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B13",
+    "title": "Part 13: Laura's routine",
+    "skill": "I to she · Third person",
+    "instruction": "Read the routine. Choose the correct form for Laura.",
+    "context": "Original routine:\nI wake up at 7:00. I have breakfast at home. I go to class in the morning. I study English in the afternoon.\n\nNow the routine is about Laura.",
+    "questions": [
+      {
+        "type": "mcq",
+        "stem": "I wake up → Laura ___.",
+        "options": [
+          "wakes up",
+          "wake up",
+          "waking up",
+          "is wake up"
+        ],
+        "answer": "wakes up"
+      },
+      {
+        "type": "mcq",
+        "stem": "I have breakfast → Laura ___ breakfast.",
+        "options": [
+          "has",
+          "have",
+          "haves",
+          "is have"
+        ],
+        "answer": "has"
+      },
+      {
+        "type": "mcq",
+        "stem": "I go to class → Laura ___ to class.",
+        "options": [
+          "goes",
+          "go",
+          "gos",
+          "is go"
+        ],
+        "answer": "goes"
+      },
+      {
+        "type": "mcq",
+        "stem": "I study English → Laura ___ English.",
+        "options": [
+          "studies",
+          "study",
+          "studys",
+          "is study"
+        ],
+        "answer": "studies"
+      },
+      {
+        "type": "matching",
+        "stem": "Match my sentence with Laura's sentence.",
+        "pairs": [
+          [
+            "I wake up.",
+            "Laura wakes up."
+          ],
+          [
+            "I have breakfast.",
+            "Laura has breakfast."
+          ],
+          [
+            "I go to class.",
+            "Laura goes to class."
+          ],
+          [
+            "I study English.",
+            "Laura studies English."
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B14",
+    "title": "Part 14: Diego's hobbies",
+    "skill": "Love / like / don't like / hate",
+    "instruction": "Read Diego's ideas. Choose the best answer.",
+    "context": "Diego smiles when he takes photos. It is his favorite hobby. He thinks cooking is okay. He does not enjoy waking up early. He feels bad when he sees spiders.",
+    "questions": [
+      {
+        "type": "mcq",
+        "stem": "Diego's favorite hobby is ___.",
+        "options": [
+          "taking photos",
+          "cooking",
+          "waking up early",
+          "seeing spiders"
+        ],
+        "answer": "taking photos"
+      },
+      {
+        "type": "mcq",
+        "stem": "Diego thinks cooking is okay. He ___ cooking.",
+        "options": [
+          "likes",
+          "hates",
+          "does not like",
+          "never sees"
+        ],
+        "answer": "likes"
+      },
+      {
+        "type": "mcq",
+        "stem": "Complete: He doesn't like ___ up early.",
+        "options": [
+          "waking",
+          "wake",
+          "wakes",
+          "is wake"
+        ],
+        "answer": "waking"
+      },
+      {
+        "type": "mcq",
+        "stem": "Diego hates ___.",
+        "options": [
+          "spiders",
+          "photos",
+          "cooking",
+          "hobbies"
+        ],
+        "answer": "spiders"
+      },
+      {
+        "type": "matching",
+        "stem": "Match the feeling with the activity or thing.",
+        "pairs": [
+          [
+            "loves",
+            "taking photos"
+          ],
+          [
+            "likes",
+            "cooking"
+          ],
+          [
+            "doesn't like",
+            "waking up early"
+          ],
+          [
+            "hates",
+            "spiders"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B15",
+    "title": "Part 15: Food and free time",
+    "skill": "Likes and dislikes · Dialogue",
+    "instruction": "Read the dialogue. Choose the best answer.",
+    "context": "A: What food do you like?\nB: I love pasta, but I don't like fish.\nA: I like fish, but I hate spicy food.\nB: What do you like to do in your free time?\nA: I like reading books. I don't like playing computer games.\nB: I love reading too.",
+    "questions": [
+      {
+        "type": "mcq",
+        "stem": "What food does B love?",
+        "options": [
+          "pasta",
+          "fish",
+          "spicy food",
+          "books"
+        ],
+        "answer": "pasta"
+      },
+      {
+        "type": "mcq",
+        "stem": "What food does A hate?",
+        "options": [
+          "spicy food",
+          "pasta",
+          "books",
+          "fish"
+        ],
+        "answer": "spicy food"
+      },
+      {
+        "type": "mcq",
+        "stem": "What hobby do both people like?",
+        "options": [
+          "reading books",
+          "playing computer games",
+          "cooking pasta",
+          "watching TV"
+        ],
+        "answer": "reading books"
+      },
+      {
+        "type": "mcq",
+        "stem": "Choose the correct sentence.",
+        "options": [
+          "I don't like playing computer games.",
+          "I doesn't like playing computer games.",
+          "I don't like play computer games.",
+          "I not like playing computer games."
+        ],
+        "answer": "I don't like playing computer games."
+      },
+      {
+        "type": "matching",
+        "stem": "Match the person with the idea.",
+        "pairs": [
+          [
+            "B",
+            "loves pasta"
+          ],
+          [
+            "B",
+            "doesn't like fish"
+          ],
+          [
+            "A",
+            "hates spicy food"
+          ],
+          [
+            "A",
+            "likes reading books"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B16",
+    "title": "Part 16: In class now",
+    "skill": "Present continuous · Actions now",
+    "instruction": "Read the class report. Choose the best answer.",
+    "context": "It is 9:15 a.m. in English class. The teacher is writing on the board. Ana is listening. Two students are reading a dialogue. Miguel is not writing; he is looking for his pencil.",
+    "questions": [
+      {
+        "type": "mcq",
+        "stem": "What is the teacher doing?",
+        "options": [
+          "writing on the board",
+          "reading a dialogue",
+          "looking for a pencil",
+          "listening"
+        ],
+        "answer": "writing on the board"
+      },
+      {
+        "type": "mcq",
+        "stem": "What is Ana doing?",
+        "options": [
+          "listening",
+          "writing",
+          "reading",
+          "sleeping"
+        ],
+        "answer": "listening"
+      },
+      {
+        "type": "mcq",
+        "stem": "Complete: Two students ___ reading.",
+        "options": [
+          "are",
+          "is",
+          "am",
+          "do"
+        ],
+        "answer": "are"
+      },
+      {
+        "type": "mcq",
+        "stem": "Complete: Miguel is not ___.",
+        "options": [
+          "writing",
+          "write",
+          "writes",
+          "is write"
+        ],
+        "answer": "writing"
+      },
+      {
+        "type": "matching",
+        "stem": "Match the person with the action.",
+        "pairs": [
+          [
+            "teacher",
+            "is writing"
+          ],
+          [
+            "Ana",
+            "is listening"
+          ],
+          [
+            "two students",
+            "are reading"
+          ],
+          [
+            "Miguel",
+            "is looking for his pencil"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B17",
+    "title": "Part 17: This week",
+    "skill": "Temporary situations",
+    "instruction": "Read the text. Choose the best answer.",
+    "context": "This month, Juan is living with his aunt because his house is in repair. He usually studies at home, but these days he is studying in the library. His sister normally works in an office, but this week she is working from home.",
+    "questions": [
+      {
+        "type": "mcq",
+        "stem": "Where is Juan living this month?",
+        "options": [
+          "with his aunt",
+          "in the library",
+          "in an office",
+          "at school"
+        ],
+        "answer": "with his aunt"
+      },
+      {
+        "type": "mcq",
+        "stem": "Where does Juan usually study?",
+        "options": [
+          "at home",
+          "in the library",
+          "in an office",
+          "with his sister"
+        ],
+        "answer": "at home"
+      },
+      {
+        "type": "mcq",
+        "stem": "Where is Juan studying these days?",
+        "options": [
+          "in the library",
+          "at home",
+          "in an office",
+          "in the park"
+        ],
+        "answer": "in the library"
+      },
+      {
+        "type": "mcq",
+        "stem": "Complete: This week, his sister ___ from home.",
+        "options": [
+          "is working",
+          "works",
+          "work",
+          "are working"
+        ],
+        "answer": "is working"
+      },
+      {
+        "type": "matching",
+        "stem": "Match the idea with the place.",
+        "pairs": [
+          [
+            "Juan this month",
+            "with his aunt"
+          ],
+          [
+            "Juan usually studies",
+            "at home"
+          ],
+          [
+            "Juan these days",
+            "in the library"
+          ],
+          [
+            "sister this week",
+            "at home"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B18",
+    "title": "Part 18: Routine or now",
+    "skill": "Present simple vs present continuous",
+    "instruction": "Read the messages. Choose the best answer.",
+    "context": "Message 1: I usually drink coffee at 7:00, but right now I am drinking water.\nMessage 2: My brother plays football every Saturday, but today he is studying.\nMessage 3: We normally listen to music after class, but at the moment we are doing homework.",
+    "questions": [
+      {
+        "type": "mcq",
+        "stem": "What does the person usually drink?",
+        "options": [
+          "coffee",
+          "water",
+          "milk",
+          "juice"
+        ],
+        "answer": "coffee"
+      },
+      {
+        "type": "mcq",
+        "stem": "What is the person drinking right now?",
+        "options": [
+          "water",
+          "coffee",
+          "milk",
+          "tea"
+        ],
+        "answer": "water"
+      },
+      {
+        "type": "mcq",
+        "stem": "Complete: My brother ___ football every Saturday.",
+        "options": [
+          "plays",
+          "play",
+          "is playing",
+          "playing"
+        ],
+        "answer": "plays"
+      },
+      {
+        "type": "mcq",
+        "stem": "Complete: We ___ doing homework at the moment.",
+        "options": [
+          "are",
+          "is",
+          "am",
+          "do"
+        ],
+        "answer": "are"
+      },
+      {
+        "type": "matching",
+        "stem": "Match the time expression with the idea.",
+        "pairs": [
+          [
+            "usually",
+            "routine"
+          ],
+          [
+            "every Saturday",
+            "routine"
+          ],
+          [
+            "right now",
+            "happening now"
+          ],
+          [
+            "at the moment",
+            "happening now"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B19",
+    "title": "Part 19: Online class",
+    "skill": "Routine and today",
+    "instruction": "Read the text. Choose the best answer.",
+    "context": "Daniel is a student. On Monday, he usually wakes up at 6:00 because his English class starts early. Today is different. He is not going to campus. He is studying at home because the teacher is giving an online class.",
+    "questions": [
+      {
+        "type": "mcq",
+        "stem": "When does Daniel usually wake up on Monday?",
+        "options": [
+          "at 6:00",
+          "at 9:00",
+          "at 12:00",
+          "at night"
+        ],
+        "answer": "at 6:00"
+      },
+      {
+        "type": "mcq",
+        "stem": "Why does Daniel wake up early?",
+        "options": [
+          "His English class starts early.",
+          "He plays football.",
+          "He drinks coffee.",
+          "He goes to the market."
+        ],
+        "answer": "His English class starts early."
+      },
+      {
+        "type": "mcq",
+        "stem": "Where is Daniel studying today?",
+        "options": [
+          "at home",
+          "on campus",
+          "in a park",
+          "in a bus"
+        ],
+        "answer": "at home"
+      },
+      {
+        "type": "mcq",
+        "stem": "Complete: He ___ not going to campus.",
+        "options": [
+          "is",
+          "are",
+          "am",
+          "do"
+        ],
+        "answer": "is"
+      },
+      {
+        "type": "matching",
+        "stem": "Match the expression with the idea.",
+        "pairs": [
+          [
+            "usually wakes up",
+            "routine"
+          ],
+          [
+            "is studying",
+            "today"
+          ],
+          [
+            "is not going",
+            "negative now"
+          ],
+          [
+            "online class",
+            "at home"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": "B20",
+    "title": "Part 20: All About Me project",
+    "skill": "Integrated A1 communication",
+    "instruction": "Read the dialogue. Choose the best answer.",
+    "context": "Teacher: Today we are preparing a short presentation called All About Me.\nNora: What do we need to say?\nTeacher: Say your name, your age, where you live, one hobby, and one thing you do every day.\nNora: Can I say: I like drawing and I usually draw after class?\nTeacher: Yes, that is correct.",
+    "questions": [
+      {
+        "type": "mcq",
+        "stem": "What is the presentation called?",
+        "options": [
+          "All About Me",
+          "My City",
+          "Food and Drinks",
+          "My School Bag"
+        ],
+        "answer": "All About Me"
+      },
+      {
+        "type": "mcq",
+        "stem": "What does Nora need to say?",
+        "options": [
+          "name, age, place, hobby, daily activity",
+          "only her phone number",
+          "only her favorite food",
+          "only her teacher's name"
+        ],
+        "answer": "name, age, place, hobby, daily activity"
+      },
+      {
+        "type": "mcq",
+        "stem": "Complete: I like ___.",
+        "options": [
+          "drawing",
+          "draw",
+          "draws",
+          "is draw"
+        ],
+        "answer": "drawing"
+      },
+      {
+        "type": "mcq",
+        "stem": "Complete: I usually ___ after class.",
+        "options": [
+          "draw",
+          "drawing",
+          "draws",
+          "am draw"
+        ],
+        "answer": "draw"
+      },
+      {
+        "type": "matching",
+        "stem": "Match the presentation part with the example.",
+        "pairs": [
+          [
+            "name",
+            "My name is Nora."
+          ],
+          [
+            "age",
+            "I am 18."
+          ],
+          [
+            "hobby",
+            "I like drawing."
+          ],
+          [
+            "daily activity",
+            "I usually draw after class."
+          ]
+        ]
+      }
+    ]
+  }
+];
+
+let selectedQuestions = [];
+let currentIndex = 0;
+let correctCount = 0;
+let wrongCount = 0;
+let selectedOptionIndex = null;
+let answeredCurrent = false;
+let currentQuestionCorrect = false;
+let invalidatedQuestions = new Set();
+let answers = [];
+let securityEvents = [];
+let examStarted = false;
+let examFinished = false;
+let lockActive = false;
+let timerInterval = null;
+let focusInterval = null;
+let remainingSeconds = CONFIG.totalMinutes * 60;
+let lastSecurityAt = 0;
+let allowSelectFocus = false;
+let examStartMs = null;
+let examEndMs = null;
+let questionStartMs = null;
+let questionAnsweredMs = null;
+
+const $ = (id) => document.getElementById(id);
+
+function shuffle(array) {
+    const arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function buildAttempt() {
+    const blocksNeeded = CONFIG.questionsPerAttempt / CONFIG.questionsPerBlock;
+    const chosenBlocks = shuffle(QUESTION_BLOCKS).slice(0, blocksNeeded);
+    selectedQuestions = [];
+
+    chosenBlocks.forEach(block => {
+        block.questions.forEach((q, localIndex) => {
+            let question = {
+                blockId: block.id,
+                title: block.title,
+                skill: block.skill,
+                instruction: block.instruction,
+                context: block.context,
+                localIndex: localIndex + 1,
+                type: q.type,
+                stem: q.stem
+            };
+
+            if (q.type === "mcq") {
+                question.options = shuffle(q.options.map(opt => ({
+                    text: opt,
+                    correct: opt === q.answer
+                })));
+                question.answer = q.answer;
+            }
+
+            if (q.type === "matching") {
+                question.pairs = q.pairs;
+                question.leftItems = q.pairs.map(p => p[0]);
+                question.rightItems = shuffle(q.pairs.map(p => p[1]));
+                question.answer = q.pairs.map(p => `${p[0]} → ${p[1]}`).join(" | ");
+            }
+
+            selectedQuestions.push(question);
+        });
+    });
+}
+
+function startExam() {
+    const name = $("studentName").value.trim();
+    if (!name) {
+        alert("Por favor, escriba el nombre del estudiante.");
+        $("studentName").focus();
+        return;
+    }
+
+    buildAttempt();
+
+    currentIndex = 0;
+    correctCount = 0;
+    wrongCount = 0;
+    selectedOptionIndex = null;
+    answeredCurrent = false;
+    currentQuestionCorrect = false;
+    invalidatedQuestions = new Set();
+    answers = [];
+    securityEvents = [];
+    examStarted = true;
+    examFinished = false;
+    lockActive = false;
+    remainingSeconds = CONFIG.totalMinutes * 60;
+    examStartMs = Date.now();
+    examEndMs = null;
+
+    document.body.classList.add("exam-active");
+    $("startScreen").classList.add("hidden");
+    $("resultScreen").classList.add("hidden");
+    $("examScreen").classList.remove("hidden");
+    $("timerBox").classList.remove("hidden");
+    $("secureBadge").textContent = "Modo seguro activo";
+
+    if (CONFIG.enforceFullscreen && document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+    }
+
+    startTimer();
+    startFocusMonitor();
+    renderQuestion();
+}
+
+function startTimer() {
+    clearInterval(timerInterval);
+    updateTimer();
+    timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimer();
+        if (remainingSeconds <= 0) {
+            finishExam("El tiempo del examen finalizó.");
+        }
+    }, 1000);
+}
+
+function updateTimer() {
+    const m = Math.max(0, Math.floor(remainingSeconds / 60));
+    const s = Math.max(0, remainingSeconds % 60);
+    $("timerBox").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function startFocusMonitor() {
+    clearInterval(focusInterval);
+    focusInterval = setInterval(() => {
+        if (allowSelectFocus) return;
+        if (examStarted && !examFinished && !lockActive && !document.hasFocus()) {
+            securityTrigger("pérdida de foco detectada por monitoreo");
+        }
+    }, CONFIG.focusCheckMs);
+}
+
+function renderQuestion() {
+    if (currentIndex >= selectedQuestions.length) {
+        finishExam("Examen completado.");
+        return;
+    }
+
+    const q = selectedQuestions[currentIndex];
+    selectedOptionIndex = null;
+    answeredCurrent = false;
+    currentQuestionCorrect = false;
+    allowSelectFocus = false;
+    questionStartMs = Date.now();
+    questionAnsweredMs = null;
+
+    $("checkBtn").classList.add("hidden");
+    $("checkBtn").disabled = true;
+    $("nextBtn").classList.add("hidden");
+    $("nextBtn").disabled = true;
+    $("feedback").className = "feedback hidden";
+    $("feedback").textContent = "";
+
+    $("blockPill").textContent = q.blockId;
+    $("blockTitle").textContent = q.title;
+    $("blockInstruction").textContent = q.instruction;
+    $("blockContext").textContent = q.context;
+    $("qNumber").textContent = `Pregunta ${currentIndex + 1} de ${selectedQuestions.length}`;
+    $("qStatus").textContent = `Pregunta ${q.localIndex} de 5 dentro del mismo contexto.`;
+    $("topicPill").textContent = q.type === "matching" ? `${q.skill} · Matching` : q.skill;
+    $("qStem").textContent = q.stem;
+    $("progressBar").style.width = `${(currentIndex / selectedQuestions.length) * 100}%`;
+
+    if (q.type === "mcq") renderMCQ(q);
+    if (q.type === "matching") renderMatching(q);
+}
+
+function renderMCQ(q) {
+    const area = $("interactionArea");
+    area.innerHTML = '<div class="options" id="options"></div>';
+    const optionsBox = $("options");
+
+    q.options.forEach((opt, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option";
+        btn.textContent = `${String.fromCharCode(65 + index)}. ${opt.text}`;
+        btn.addEventListener("click", () => selectMCQ(index));
+        optionsBox.appendChild(btn);
+    });
+}
+
+function selectMCQ(index) {
+    if (answeredCurrent || lockActive || examFinished) return;
+
+    selectedOptionIndex = index;
+    answeredCurrent = true;
+    questionAnsweredMs = Date.now();
+
+    const q = selectedQuestions[currentIndex];
+    const chosen = q.options[index];
+    currentQuestionCorrect = Boolean(chosen.correct);
+
+    const optionButtons = [...document.querySelectorAll(".option")];
+    optionButtons.forEach((btn, i) => {
+        btn.disabled = true;
+        btn.classList.remove("selected");
+        if (i === index) btn.classList.add(currentQuestionCorrect ? "correct" : "incorrect");
+    });
+
+    if (currentQuestionCorrect) {
+        showFeedback(true, "Respuesta correcta.");
+    } else {
+        showFeedback(false, "Respuesta incorrecta.");
+    }
+
+    prepareNext();
+}
+
+function renderMatching(q) {
+    const area = $("interactionArea");
+    area.innerHTML = '<div class="matching-box" id="matchingBox"></div>';
+    const box = $("matchingBox");
+
+    q.leftItems.forEach((left, index) => {
+        const row = document.createElement("div");
+        row.className = "match-row";
+
+        const leftBox = document.createElement("div");
+        leftBox.className = "match-left";
+        leftBox.textContent = left;
+
+        const select = document.createElement("select");
+        select.className = "match-select";
+        select.dataset.left = left;
+        select.innerHTML = '<option value="">Choose an option...</option>' + q.rightItems.map(opt => `<option value="${escapeAttr(opt)}">${escapeHtml(opt)}</option>`).join("");
+        select.addEventListener("focus", () => allowSelectFocus = true);
+        select.addEventListener("blur", () => setTimeout(() => allowSelectFocus = false, 500));
+        select.addEventListener("change", () => {
+            $("feedback").className = "feedback hidden";
+            $("feedback").textContent = "";
+        });
+
+        row.appendChild(leftBox);
+        row.appendChild(select);
+        box.appendChild(row);
+    });
+
+    $("checkBtn").classList.remove("hidden");
+    $("checkBtn").disabled = false;
+}
+
+function checkMatching() {
+    if (lockActive || examFinished || answeredCurrent) return;
+
+    const q = selectedQuestions[currentIndex];
+    if (q.type !== "matching") return;
+
+    const selects = [...document.querySelectorAll(".match-select")];
+    const hasEmpty = selects.some(s => !s.value);
+    if (hasEmpty) {
+        showWarning("Complete todas las relaciones antes de verificar.");
+        return;
+    }
+
+    answeredCurrent = true;
+    questionAnsweredMs = Date.now();
+    selects.forEach(s => s.disabled = true);
+
+    const correctMap = Object.fromEntries(q.pairs.map(pair => pair));
+    const allCorrect = selects.every(s => s.value === correctMap[s.dataset.left]);
+    currentQuestionCorrect = allCorrect;
+
+    const box = $("matchingBox");
+    box.classList.add(allCorrect ? "correct" : "incorrect");
+
+    if (allCorrect) {
+        showFeedback(true, "Matching correcto.");
+    } else {
+        showFeedback(false, "Matching incorrecto.");
+    }
+
+    $("checkBtn").classList.add("hidden");
+    $("checkBtn").disabled = true;
+    prepareNext();
+}
+
+function showWarning(message) {
+    $("feedback").className = "feedback warn";
+    $("feedback").textContent = message;
+}
+
+function showFeedback(ok, message) {
+    $("feedback").className = ok ? "feedback ok" : "feedback bad";
+    $("feedback").textContent = message;
+}
+
+function prepareNext() {
+    $("nextBtn").classList.remove("hidden");
+    $("nextBtn").disabled = false;
+}
+
+function saveAndNext() {
+    if (!answeredCurrent && !invalidatedQuestions.has(currentIndex)) return;
+
+    const q = selectedQuestions[currentIndex];
+    const invalidated = invalidatedQuestions.has(currentIndex);
+    let selectedText = "Sin respuesta";
+
+    if (invalidated) {
+        selectedText = "Invalidada por seguridad";
+        currentQuestionCorrect = false;
+    } else if (q.type === "mcq") {
+        selectedText = q.options[selectedOptionIndex]?.text || "Sin respuesta";
+    } else if (q.type === "matching") {
+        selectedText = [...document.querySelectorAll(".match-select")]
+            .map(s => `${s.dataset.left} → ${s.value || "Sin respuesta"}`)
+            .join(" | ");
+    }
+
+    const isCorrect = !invalidated && currentQuestionCorrect;
+
+    if (isCorrect) correctCount++;
+    else wrongCount++;
+
+    answers.push(buildAnswerRecord(q, selectedText, Boolean(isCorrect), invalidated));
+
+    currentIndex++;
+    renderQuestion();
+}
+
+function securityTrigger(reason) {
+    if (!examStarted || examFinished || lockActive || allowSelectFocus) return;
+
+    const now = Date.now();
+    if (now - lastSecurityAt < 1200) return;
+    lastSecurityAt = now;
+
+    securityEvents.push({
+        time: new Date().toLocaleString(),
+        question: currentIndex + 1,
+        reason
+    });
+
+    if (CONFIG.invalidateCurrentQuestionOnSecurity && currentIndex < selectedQuestions.length) {
+        invalidatedQuestions.add(currentIndex);
+        if (!questionAnsweredMs) questionAnsweredMs = Date.now();
+    }
+
+    lockActive = true;
+    $("lockReason").textContent = `Se detectó una acción no permitida: ${reason}. La pregunta actual fue invalidada.`;
+    $("securityModal").classList.remove("hidden");
+    $("securityModal").setAttribute("aria-hidden", "false");
+    setTimeout(() => $("unlockCode").focus(), 100);
+}
+
+function unlockExam() {
+    const code = $("unlockCode").value.trim();
+    if (code !== CONFIG.unlockCode) {
+        $("unlockCode").value = "";
+        alert("Código incorrecto.");
+        return;
+    }
+
+    $("unlockCode").value = "";
+    $("securityModal").classList.add("hidden");
+    $("securityModal").setAttribute("aria-hidden", "true");
+    lockActive = false;
+
+    if (invalidatedQuestions.has(currentIndex)) {
+        const q = selectedQuestions[currentIndex];
+        answers.push(buildAnswerRecord(q, "Invalidada por seguridad", false, true));
+        wrongCount++;
+        currentIndex++;
+        renderQuestion();
+    }
+}
+
+function getQuestionElapsedMs() {
+    const end = questionAnsweredMs || Date.now();
+    const start = questionStartMs || end;
+    return Math.max(0, end - start);
+}
+
+function formatDuration(ms) {
+    const totalSeconds = Math.max(0, Math.round(ms / 1000));
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+    return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
+
+function getQuestionOptions(q) {
+    if (q.type === "mcq") {
+        return q.options.map((opt, i) => `${String.fromCharCode(65 + i)}. ${opt.text}`);
+    }
+    if (q.type === "matching") {
+        return [
+            `Left items: ${q.leftItems.join(" | ")}`,
+            `Available options: ${q.rightItems.join(" | ")}`
+        ];
+    }
+    return [];
+}
+
+function buildAnswerRecord(q, selectedText, isCorrect, invalidated) {
+    const elapsed = getQuestionElapsedMs();
+    return {
+        number: currentIndex + 1,
+        blockId: q.blockId,
+        title: q.title,
+        skill: q.skill,
+        type: q.type,
+        context: q.context,
+        question: q.stem,
+        options: getQuestionOptions(q),
+        selected: selectedText,
+        correctAnswer: q.answer,
+        correct: Boolean(isCorrect),
+        invalidated: Boolean(invalidated),
+        elapsedMs: elapsed,
+        elapsedText: formatDuration(elapsed)
+    };
+}
+
+function getReportSummary() {
+    const total = selectedQuestions.length || answers.length || 30;
+    const grade = total ? ((correctCount / total) * 5) : 0;
+    return {
+        student: $("studentName").value.trim(),
+        group: $("studentGroup").value.trim() || "No registrado",
+        date: new Date().toLocaleString(),
+        correct: correctCount,
+        wrong: wrongCount,
+        total,
+        security: securityEvents.length,
+        gradeText: grade.toFixed(1).replace(".", ","),
+        percent: total ? Math.round((correctCount / total) * 100) : 0,
+        totalTime: formatDuration((examEndMs || Date.now()) - (examStartMs || Date.now()))
+    };
+}
+
+function finishExam(message) {
+    if (examFinished) return;
+    examFinished = true;
+    examStarted = false;
+    lockActive = false;
+    examEndMs = Date.now();
+
+    clearInterval(timerInterval);
+    clearInterval(focusInterval);
+
+    document.body.classList.remove("exam-active");
+    $("examScreen").classList.add("hidden");
+    $("timerBox").classList.add("hidden");
+    $("securityModal").classList.add("hidden");
+    $("resultScreen").classList.remove("hidden");
+    $("secureBadge").textContent = "Examen finalizado";
+    $("progressBar").style.width = "100%";
+
+    const total = selectedQuestions.length;
+    const grade = Math.max(0, Math.min(5, (correctCount / total) * 5));
+    const gradeText = grade.toFixed(1).replace(".", ",");
+
+    const name = $("studentName").value.trim();
+    const group = $("studentGroup").value.trim() || "No registrado";
+
+    $("resultIntro").textContent = `${message} Estudiante: ${name}. Grupo: ${group}.`;
+    $("metricCorrect").textContent = correctCount;
+    $("metricWrong").textContent = wrongCount;
+    $("metricSecurity").textContent = securityEvents.length;
+    $("metricGrade").textContent = gradeText;
+
+    const percent = Math.round((correctCount / total) * 100);
+    $("resultNotice").textContent = `Resultado: ${correctCount}/${total} respuestas correctas (${percent}%). Nota final: ${gradeText} sobre 5,0. Tiempo total: ${formatDuration((examEndMs || Date.now()) - (examStartMs || Date.now()))}.`;
+
+    if (securityEvents.length === 0) {
+        $("securityLog").textContent = "No se registraron alertas de seguridad.";
+    } else {
+        $("securityLog").innerHTML = securityEvents
+            .map(e => `• ${escapeHtml(e.time)} | Pregunta ${e.question} | ${escapeHtml(e.reason)}`)
+            .join("<br>");
+    }
+}
+
+function escapeHtml(str) {
+    return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+function escapeAttr(str) {
+    return escapeHtml(str).replace(/'/g, "&#039;");
+}
+
+function downloadResult() {
+    const summary = getReportSummary();
+
+    const lines = [];
+    lines.push("A1 CONTEXTUAL SECURE ENGLISH TEST V6 - REPORTE DETALLADO");
+    lines.push("----------------------------------------------------------");
+    lines.push(`Estudiante: ${summary.student}`);
+    lines.push(`Grupo: ${summary.group}`);
+    lines.push(`Fecha: ${summary.date}`);
+    lines.push(`Correctas: ${summary.correct}/${summary.total}`);
+    lines.push(`Incorrectas: ${summary.wrong}/${summary.total}`);
+    lines.push(`Porcentaje: ${summary.percent}%`);
+    lines.push(`Alertas de seguridad: ${summary.security}`);
+    lines.push(`Tiempo total: ${summary.totalTime}`);
+    lines.push(`Nota final: ${summary.gradeText} / 5,0`);
+    lines.push("");
+    lines.push("DETALLE POR PREGUNTA");
+    lines.push("----------------------------------------------------------");
+
+    answers.forEach(a => {
+        lines.push(`Pregunta ${a.number} | Bloque: ${a.blockId} | Tipo: ${a.type} | Tiempo: ${a.elapsedText}`);
+        lines.push(`Tema: ${a.skill}`);
+        lines.push(`Estado: ${a.correct ? "Correcta" : "Incorrecta"}${a.invalidated ? " - Invalidada por seguridad" : ""}`);
+        lines.push(`Pregunta: ${a.question}`);
+        lines.push("Opciones disponibles:");
+        a.options.forEach(opt => lines.push(`  - ${opt}`));
+        lines.push(`Respuesta del estudiante: ${a.selected}`);
+        lines.push(`Respuesta correcta: ${a.correctAnswer}`);
+        lines.push("");
+    });
+
+    lines.push("REGISTRO DE SEGURIDAD");
+    lines.push("----------------------------------------------------------");
+    if (securityEvents.length === 0) {
+        lines.push("Sin alertas de seguridad.");
+    } else {
+        securityEvents.forEach(e => lines.push(`${e.time} | Pregunta ${e.question} | ${e.reason}`));
+    }
+
+    const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `reporte_detallado_A1_${summary.student.replace(/\s+/g, "_") || "estudiante"}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+}
+
+function normalizeForPdf(str) {
+    return String(str ?? "")
+        .replace(/→/g, "->")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^\x20-\x7E]/g, "");
+}
+
+function escapePdfText(str) {
+    return normalizeForPdf(str)
+        .replace(/\\/g, "\\\\")
+        .replace(/\(/g, "\\(")
+        .replace(/\)/g, "\\)");
+}
+
+function wrapTextForPdf(text, maxWidth, fontSize) {
+    const clean = normalizeForPdf(text).replace(/\s+/g, " ").trim();
+    if (!clean) return [""];
+    const avgCharWidth = fontSize * 0.52;
+    const maxChars = Math.max(18, Math.floor(maxWidth / avgCharWidth));
+    const words = clean.split(" ");
+    const lines = [];
+    let line = "";
+    words.forEach(word => {
+        const test = line ? `${line} ${word}` : word;
+        if (test.length > maxChars && line) {
+            lines.push(line);
+            line = word;
+        } else {
+            line = test;
+        }
+    });
+    if (line) lines.push(line);
+    return lines;
+}
+
+function buildPdfBlob(reportTitle, sections) {
+    const pageW = 595.28;
+    const pageH = 841.89;
+    const margin = 42;
+    const maxWidth = pageW - margin * 2;
+    const pages = [[]];
+    let y = pageH - margin;
+
+    function newPage() {
+        pages.push([]);
+        y = pageH - margin;
+    }
+
+    function addLine(text, opts = {}) {
+        const size = opts.size || 10;
+        const font = opts.bold ? "F2" : "F1";
+        const indent = opts.indent || 0;
+        const gap = opts.gap || 4;
+        const lineHeight = opts.lineHeight || (size + 4);
+        const lines = wrapTextForPdf(text, maxWidth - indent, size);
+
+        lines.forEach(line => {
+            if (y < margin + 30) newPage();
+            pages[pages.length - 1].push({ text: line, x: margin + indent, y, size, font });
+            y -= lineHeight;
+        });
+        y -= gap;
+    }
+
+    function addSeparator() {
+        addLine("--------------------------------------------------------------------------", { size: 9, gap: 6 });
+    }
+
+    addLine(reportTitle, { size: 17, bold: true, gap: 8 });
+    addSeparator();
+
+    sections.forEach(section => {
+        if (section.type === "line") addLine(section.text, section.opts || {});
+        if (section.type === "separator") addSeparator();
+        if (section.type === "space") y -= section.value || 8;
+    });
+
+    const commands = pages.map(page => {
+        return page.map(item => {
+            return `BT /${item.font} ${item.size} Tf ${item.x.toFixed(2)} ${item.y.toFixed(2)} Td (${escapePdfText(item.text)}) Tj ET\n`;
+        }).join("");
+    });
+
+    const maxObjId = 4 + pages.length * 2;
+    const objs = [];
+    const kids = [];
+
+    objs[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+    objs[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>";
+    objs[4] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>";
+
+    pages.forEach((_, i) => {
+        const pageId = 5 + i * 2;
+        const contentId = 6 + i * 2;
+        kids.push(`${pageId} 0 R`);
+        const stream = commands[i];
+        objs[pageId] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${contentId} 0 R >>`;
+        objs[contentId] = `<< /Length ${stream.length} >>\nstream\n${stream}endstream`;
+    });
+
+    objs[2] = `<< /Type /Pages /Kids [${kids.join(" ")}] /Count ${pages.length} >>`;
+
+    let pdf = "%PDF-1.4\n";
+    const offsets = [0];
+    for (let i = 1; i <= maxObjId; i++) {
+        offsets[i] = pdf.length;
+        pdf += `${i} 0 obj\n${objs[i]}\nendobj\n`;
+    }
+
+    const xrefStart = pdf.length;
+    pdf += `xref\n0 ${maxObjId + 1}\n`;
+    pdf += "0000000000 65535 f \n";
+    for (let i = 1; i <= maxObjId; i++) {
+        pdf += `${String(offsets[i]).padStart(10, "0")} 00000 n \n`;
+    }
+    pdf += `trailer\n<< /Size ${maxObjId + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+
+    return new Blob([pdf], { type: "application/pdf" });
+}
+
+function downloadPDFResult() {
+    const summary = getReportSummary();
+    const sections = [];
+
+    sections.push({ type: "line", text: `Estudiante: ${summary.student}`, opts: { size: 11, bold: true } });
+    sections.push({ type: "line", text: `Grupo: ${summary.group}`, opts: { size: 11 } });
+    sections.push({ type: "line", text: `Fecha: ${summary.date}`, opts: { size: 11 } });
+    sections.push({ type: "space", value: 5 });
+    sections.push({ type: "line", text: `Resultado general: ${summary.correct}/${summary.total} correctas (${summary.percent}%). Nota final: ${summary.gradeText} / 5,0.`, opts: { size: 12, bold: true } });
+    sections.push({ type: "line", text: `Incorrectas: ${summary.wrong}. Alertas de seguridad: ${summary.security}. Tiempo total: ${summary.totalTime}.`, opts: { size: 11 } });
+    sections.push({ type: "separator" });
+    sections.push({ type: "line", text: "DETALLE POR PREGUNTA", opts: { size: 13, bold: true } });
+
+    answers.forEach(a => {
+        sections.push({ type: "separator" });
+        sections.push({ type: "line", text: `Pregunta ${a.number} | Bloque ${a.blockId} | ${a.title}`, opts: { size: 11, bold: true } });
+        sections.push({ type: "line", text: `Tipo: ${a.type} | Tema: ${a.skill} | Tiempo: ${a.elapsedText} | Estado: ${a.correct ? "Correcta" : "Incorrecta"}${a.invalidated ? " - Invalidada por seguridad" : ""}`, opts: { size: 10 } });
+        sections.push({ type: "line", text: `Pregunta: ${a.question}`, opts: { size: 10, bold: true } });
+        sections.push({ type: "line", text: "Opciones disponibles:", opts: { size: 10, bold: true } });
+        a.options.forEach(opt => sections.push({ type: "line", text: `- ${opt}`, opts: { size: 9, indent: 12 } }));
+        sections.push({ type: "line", text: `Respuesta del estudiante: ${a.selected}`, opts: { size: 10 } });
+        sections.push({ type: "line", text: `Respuesta correcta: ${a.correctAnswer}`, opts: { size: 10 } });
+    });
+
+    sections.push({ type: "separator" });
+    sections.push({ type: "line", text: "REGISTRO DE SEGURIDAD", opts: { size: 13, bold: true } });
+    if (securityEvents.length === 0) {
+        sections.push({ type: "line", text: "Sin alertas de seguridad.", opts: { size: 10 } });
+    } else {
+        securityEvents.forEach(e => sections.push({ type: "line", text: `${e.time} | Pregunta ${e.question} | ${e.reason}`, opts: { size: 9 } }));
+    }
+
+    const blob = buildPdfBlob("REPORTE DETALLADO DE RESULTADOS - A1 ENGLISH TEST", sections);
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `reporte_detallado_A1_${summary.student.replace(/\s+/g, "_") || "estudiante"}.pdf`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+}
+
+function resetExam() {
+    location.reload();
+}
+
+/* Seguridad */
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) securityTrigger("cambio de pestaña o ventana");
+});
+
+window.addEventListener("blur", () => {
+    setTimeout(() => {
+        if (allowSelectFocus) return;
+        if (examStarted && !examFinished && !lockActive && !document.hasFocus()) {
+            securityTrigger("pérdida de foco del navegador");
+        }
+    }, 500);
+});
+
+window.addEventListener("pagehide", () => {
+    securityTrigger("salida o recarga de la página");
+});
+
+window.addEventListener("beforeunload", (e) => {
+    if (examStarted && !examFinished) {
+        e.preventDefault();
+        e.returnValue = "";
+    }
+});
+
+document.addEventListener("contextmenu", (e) => {
+    if (examStarted && !examFinished) {
+        e.preventDefault();
+        securityTrigger("clic derecho");
+    }
+});
+
+["copy", "cut", "paste"].forEach(evt => {
+    document.addEventListener(evt, (e) => {
+        if (examStarted && !examFinished) {
+            e.preventDefault();
+            securityTrigger(`acción no permitida: ${evt}`);
+        }
+    });
+});
+
+document.addEventListener("keydown", (e) => {
+    if (!examStarted || examFinished) return;
+
+    const key = e.key.toLowerCase();
+    const blockedCtrl = e.ctrlKey && ["c", "v", "x", "p", "s", "u", "a", "r"].includes(key);
+    const blockedDev = e.key === "F12" || (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(key));
+    const blockedAlt = e.altKey && ["tab", "f4"].includes(key);
+
+    if (blockedCtrl || blockedDev || blockedAlt) {
+        e.preventDefault();
+        securityTrigger("atajo de teclado bloqueado");
+    }
+
+    if (e.key === "PrintScreen") {
+        e.preventDefault();
+        securityTrigger("intento de captura de pantalla");
+    }
+});
+
+window.addEventListener("beforeprint", () => {
+    if (examStarted && !examFinished) {
+        securityTrigger("intento de impresión");
+    }
+});
+
+if (CONFIG.enforceFullscreen) {
+    document.addEventListener("fullscreenchange", () => {
+        if (examStarted && !examFinished && !document.fullscreenElement) {
+            securityTrigger("salida de pantalla completa");
+        }
+    });
+}
+
+$("startBtn").addEventListener("click", startExam);
+$("checkBtn").addEventListener("click", checkMatching);
+$("nextBtn").addEventListener("click", saveAndNext);
+$("unlockBtn").addEventListener("click", unlockExam);
+$("unlockCode").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") unlockExam();
+});
+$("downloadResultBtn").addEventListener("click", downloadResult);
+$("downloadPdfBtn").addEventListener("click", downloadPDFResult);
+$("restartBtn").addEventListener("click", resetExam);
+$("rulesBtn").addEventListener("click", () => {
+    alert("La plataforma selecciona 6 bloques completos de 5 preguntas. En opción múltiple, haga clic en la respuesta y se marcará de inmediato en verde o rojo. En matching, complete todas las relaciones y pulse Verificar matching. Al final podrá descargar un PDF detallado con cada pregunta, opciones, respuesta, respuesta correcta y tiempo por pregunta.");
+});
+</script>
+</body>
+</html>
